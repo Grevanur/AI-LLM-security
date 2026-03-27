@@ -1,0 +1,26 @@
+# -- Linux Syslogs --
+Mar 27 08:15:32 server-prod-01 sshd[14532]: Accepted publickey for admin from 192.168.1.100 port 53421 ssh2: RSA SHA256:...
+Mar 27 08:17:15 server-prod-01 sudo:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/bin/systemctl restart nginx
+Mar 27 08:22:11 server-prod-02 sshd[9821]: Failed password for invalid user root from 203.0.113.45 port 39482 ssh2
+Mar 27 08:22:13 server-prod-02 sshd[9823]: Failed password for invalid user root from 203.0.113.45 port 39485 ssh2
+Mar 27 08:22:15 server-prod-02 sshd[9825]: Failed password for invalid user root from 203.0.113.45 port 39488 ssh2
+Mar 27 08:22:17 server-prod-02 sshd[9827]: Disconnecting authenticating user root 203.0.113.45 port 39488: Too many authentication failures [preauth]
+Mar 27 09:05:01 db-server-01 CRON[11234]: (root) CMD (/usr/local/bin/backup_db.sh)
+Mar 27 09:15:44 db-server-01 kernel: [45213.123456] Out of memory: Killed process 8452 (postgres) total-vm:4582124kB, anon-rss:3819212kB, file-rss:0kB
+
+# -- Web Access Logs (Nginx) --
+192.168.1.50 - - [27/Mar/2026:10:01:15 +0000] "GET /api/v1/health HTTP/1.1" 200 45 "-" "Datadog Agent/7.45.0"
+203.0.113.88 - - [27/Mar/2026:10:05:22 +0000] "GET /login HTTP/1.1" 200 3412 "https://example.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+203.0.113.88 - - [27/Mar/2026:10:05:30 +0000] "POST /api/v1/auth/login HTTP/1.1" 401 125 "https://example.com/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+203.0.113.88 - - [27/Mar/2026:10:05:35 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 512 "https://example.com/login" "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+198.51.100.12 - - [27/Mar/2026:10:12:45 +0000] "GET /admin/pma/scripts/setup.php HTTP/1.1" 404 153 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+198.51.100.12 - - [27/Mar/2026:10:12:46 +0000] "GET /.env HTTP/1.1" 404 153 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+198.51.100.12 - - [27/Mar/2026:10:12:47 +0000] "POST /api/upload HTTP/1.1" 201 254 "-" "curl/7.81.0"
+198.51.100.12 - - [27/Mar/2026:10:12:48 +0000] "GET /uploads/webshell.php?cmd=whoami HTTP/1.1" 200 85 "-" "curl/7.81.0"
+
+# -- Firewall Logs (iptables/UFW format) --
+Mar 27 11:00:05 gateway-fw kernel: [UFW BLOCK] IN=eth0 OUT= MAC=00:1a:2b:3c:4d:5e:... SRC=198.51.100.12 DST=10.0.0.5 LEN=60 TOS=0x00 PREC=0x00 TTL=54 ID=41235 DF PROTO=TCP SPT=49152 DPT=22 WINDOW=65535 RES=0x00 SYN URGP=0
+Mar 27 11:00:06 gateway-fw kernel: [UFW BLOCK] IN=eth0 OUT= MAC=00:1a:2b:3c:4d:5e:... SRC=198.51.100.12 DST=10.0.0.5 LEN=60 TOS=0x00 PREC=0x00 TTL=54 ID=41236 DF PROTO=TCP SPT=49152 DPT=3306 WINDOW=65535 RES=0x00 SYN URGP=0
+Mar 27 11:01:10 gateway-fw kernel: [UFW ALLOW] IN=eth0 OUT= MAC=00:1a:2b:3c:4d:5e:... SRC=203.0.113.88 DST=10.0.0.10 LEN=60 TOS=0x00 PREC=0x00 TTL=64 ID=65421 DF PROTO=TCP SPT=54321 DPT=443 WINDOW=65535 RES=0x00 SYN URGP=0
+Mar 27 11:05:22 gateway-fw kernel: [UFW BLOCK] IN=eth0 OUT= MAC=00:1a:2b:3c:4d:5e:... SRC=185.39.10.22 DST=10.0.0.5 LEN=40 TOS=0x00 PREC=0x00 TTL=242 ID=54321 PROTO=TCP SPT=44532 DPT=3389 WINDOW=1024 RES=0x00 SYN URGP=0
+Mar 27 11:15:30 gateway-fw kernel: [UFW AUDIT] OUTGOING CONNECTION SRC=10.0.0.15 DST=91.189.91.38 LEN=60 TOS=0x00 TTL=64 PROTO=TCP SPT=34562 DPT=80 SYN URGP=0 (Apt-get update allowed)
